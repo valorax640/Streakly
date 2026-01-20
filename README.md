@@ -1,97 +1,155 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Streakly - Offline Habit Tracker
 
-# Getting Started
+A simple and elegant habit tracking app built with React Native.  Track your daily habits, maintain streaks, and build better routines—all offline with no permissions required.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+- ✅ Track multiple habits (gym, water intake, reading, etc.)
+- 🔥 Streak tracking with visual feedback
+- 📅 Simple calendar view
+- 💾 Offline-first with local storage
+- 🚫 No permissions required
+- 🎨 Clean and intuitive UI
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Tech Stack
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- React Native 0.80.1
+- React Navigation 6.x
+- AsyncStorage for local data persistence
+- React Native Vector Icons
 
-```sh
-# Using npm
-npm start
+## Folder Structure
 
-# OR using Yarn
-yarn start
+```
+Streakly/
+├── android/
+├── ios/
+├── src/
+│   ├── components/
+│   │   ├── HabitCard.jsx
+│   │   ├── CalendarView.jsx
+│   │   └── StreakBadge.jsx
+│   ├── screens/
+│   │   ├── HomeScreen.jsx
+│   │   ├── AddHabitScreen.jsx
+│   │   └── HabitDetailScreen.jsx
+│   ├── navigation/
+│   │   └── AppNavigator.jsx
+│   ├── utils/
+│   │   ├── storage.js
+│   │   └── dateUtils.js
+│   └── constants/
+│       └── theme.js
+├── App.jsx
+├── package.json
+└── README.md
 ```
 
-## Step 2: Build and run your app
+## Installation
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### Prerequisites
 
-### Android
+- Node.js >= 18
+- npm or yarn
+- React Native development environment setup
+  - For iOS:  Xcode (macOS only)
+  - For Android: Android Studio
 
-```sh
-# Using npm
-npm run android
+### Steps
 
-# OR using Yarn
-yarn android
+1. **Clone or create the project:**
+
+```bash
+npx react-native@0.80.1 init Streakly --version 0.80.1
+cd Streakly
 ```
 
-### iOS
+2. **Install dependencies:**
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+```bash
+npm install @react-native-async-storage/async-storage@^2.2.0
+npm install @react-native-picker/picker@^2.11.4
+npm install @react-navigation/bottom-tabs@^6.6.1
+npm install @react-navigation/native@^6.1.18
+npm install @react-navigation/native-stack@^6.11.0
+npm install react-native-safe-area-context@^5.6.2
+npm install react-native-screens@^4.18.0
+npm install react-native-vector-icons@^10.3.0
 ```
 
-Then, and every time you update your native dependencies, run:
+3. **Link native dependencies (for iOS):**
 
-```sh
-bundle exec pod install
+```bash
+cd ios && pod install && cd ..
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+4. **Android Setup for Vector Icons:**
 
-```sh
-# Using npm
+Add to `android/app/build.gradle`:
+
+```gradle
+apply from: file("../../node_modules/react-native-vector-icons/fonts.gradle")
+```
+
+5. **Run the app:**
+
+For iOS:
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+For Android:
+```bash
+npm run android
+```
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## Usage
 
-## Step 3: Modify your app
+### Adding a Habit
 
-Now that you have successfully run the app, let's make changes!
+1. Tap the "+" button on the home screen
+2. Enter habit name and select an icon
+3. Tap "Create Habit"
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+### Marking a Habit as Complete
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+- Tap the checkbox next to any habit to mark it complete for today
+- Your streak will automatically update
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+### Viewing Calendar
 
-## Congratulations! :tada:
+- Navigate to the Calendar tab to see your completion history
+- Tap on any habit to view detailed statistics
 
-You've successfully run and modified your React Native App. :partying_face:
+## Data Storage
 
-### Now what?
+All data is stored locally using AsyncStorage.  No internet connection or permissions required. 
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+## Dependencies
 
-# Troubleshooting
+```json
+{
+  "dependencies":  {
+    "@react-native-async-storage/async-storage":  "^2.2.0",
+    "@react-native-picker/picker": "^2.11.4",
+    "@react-native/new-app-screen": "0.80.1",
+    "@react-navigation/bottom-tabs":  "^6.6.1",
+    "@react-navigation/native": "^6.1.18",
+    "@react-navigation/native-stack": "^6.11.0",
+    "react":  "19.1.0",
+    "react-native": "0.80.1",
+    "react-native-safe-area-context": "^5.6.2",
+    "react-native-screens": "^4.18.0",
+    "react-native-vector-icons": "^10.3.0"
+  }
+}
+```
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## License
 
-# Learn More
+MIT
 
-To learn more about React Native, take a look at the following resources:
+## Support
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+For issues or questions, please open an issue on GitHub. 
+```
