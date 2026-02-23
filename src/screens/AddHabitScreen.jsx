@@ -108,18 +108,20 @@ const styles = StyleSheet.create({
   iconsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: SPACING.md,
     marginTop: SPACING.sm,
+    paddingHorizontal: SPACING.sm,
   },
   iconButton: {
-    width: 64,
-    height: 64,
+    width: '21%',
+    aspectRatio: 1,
     borderRadius: BORDER_RADIUS.md,
     backgroundColor: COLORS.white,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 2,
     borderColor: COLORS.border,
+    marginBottom: SPACING.md,
+    marginHorizontal: '2%',
   },
   iconButtonSelected: {
     backgroundColor: COLORS.primary,
